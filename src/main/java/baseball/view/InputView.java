@@ -6,12 +6,12 @@ public class InputView {
 	private final Scanner scanner = new Scanner(System.in);
 
 	public String readGuess() {
-		// TODO: print guide and read 3-digit guess
-		throw new UnsupportedOperationException("TODO: implement readGuess");
+		System.out.print("숫자를 입력해주세요 : ");
+		return scanner.nextLine().trim();
 	}
 
 	public String readRestartCommand() {
-		// TODO: print restart guide and read command
-		throw new UnsupportedOperationException("TODO: implement readRestartCommand");
+		System.out.println("게임을 새로 시작하려면 1, 종료하려면 2를 입력하세요.");
+		return scanner.nextLine().trim();
 	}
 }
