@@ -12,32 +12,64 @@ public class BaseballGameController {
 	private final OutputView outputView;
 
 	public static BaseballGameController create() {
-		// TODO: create default dependencies
 		return new BaseballGameController(new InputView(), new OutputView());
 	}
 
 	public void play() {
-		// TODO: implement game loop
-		throw new UnsupportedOperationException("TODO: implement play loop");
+		while (true) {
+			BaseballNumber answer = BaseballNumber.random();
+			playGame(answer);
+			if (shouldEnd()) {
+				return;
+			}
+		}
 	}
 
-	private void playGame(BaseballNumber computer) {
-		// TODO: implement round loop
-		throw new UnsupportedOperationException("TODO: implement playGame");
+	private void playGame(BaseballNumber answer) {
+		while (true) {
+			BaseballNumber guess = readValidGuess();
+			BaseballResult result = BaseballResult.of(answer, guess);
+			printResult(result);
+			if (result.isGameEnd()) {
+				outputView.printGameEnd();
+				return;
+			}
+		}
 	}
 
 	private BaseballNumber readValidGuess() {
-		// TODO: implement input validation loop
-		throw new UnsupportedOperationException("TODO: implement readValidGuess");
+		while (true) {
+			try {
+				String input = inputView.readGuess();
+				return BaseballNumber.from(input);
+			} catch (IllegalArgumentException e) {
+				outputView.printError(e.getMessage());
+			}
+		}
 	}
 
 	private boolean shouldEnd() {
-		// TODO: implement restart/quit loop
-		throw new UnsupportedOperationException("TODO: implement shouldEnd");
+		while (true) {
+			try {
+				String input = inputView.readRestartCommand();
+				return parseRestartCommand(input);
+			} catch (IllegalArgumentException e) {
+				outputView.printError(e.getMessage());
+			}
+		}
 	}
 
 	private void printResult(BaseballResult result) {
-		// TODO: implement result formatting in OutputView
-		throw new UnsupportedOperationException("TODO: implement printResult");
+		outputView.printResult(result);
+	}
+
+	private boolean parseRestartCommand(String input) {
+		if ("1".equals(input)) {
+			return false;
+		}
+		if ("2".equals(input)) {
+			return true;
+		}
+		throw new IllegalArgumentException("1 또는 2만 입력할 수 있습니다.");
 	}
 }
