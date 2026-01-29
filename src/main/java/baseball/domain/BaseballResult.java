@@ -2,17 +2,26 @@ package baseball.domain;
 
 public record BaseballResult(int strike, int ball) {
 	public static BaseballResult of(BaseballNumber computer, BaseballNumber guess) {
-		// TODO: create result from numbers
-		throw new UnsupportedOperationException("TODO: implement of");
+		int strike = 0;
+		int ball = 0;
+		for (int i = 0; i < computer.digits().size(); i++) {
+			int guessDigit = guess.digits().get(i);
+			if (computer.digits().get(i).equals(guessDigit)) {
+				strike++;
+				continue;
+			}
+			if (computer.digits().contains(guessDigit)) {
+				ball++;
+			}
+		}
+		return new BaseballResult(strike, ball);
 	}
 
 	public boolean isNothing() {
-		// TODO: return true when strike and ball are both zero
-		throw new UnsupportedOperationException("TODO: implement isNothing");
+		return strike == 0 && ball == 0;
 	}
 
 	public boolean isGameEnd() {
-		// TODO: return true when strike is 3
-		throw new UnsupportedOperationException("TODO: implement isGameEnd");
+		return strike == 3;
 	}
 }
